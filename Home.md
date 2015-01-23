@@ -5,7 +5,7 @@ Check what each module can do
 * Dashboard
 * Install
 * Mail
-* Media
+[* Media](https://github.com/ZFury/ZFury/wiki/Media)
 * Options
 * Pages
 * User
