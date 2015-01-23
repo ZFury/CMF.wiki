@@ -1,7 +1,7 @@
 This module is created to upload files and bind them to a specific object entity. 
 Let's look, how to do that if you have, for example, entity Car, and want to upload images to its objects, and then simply get them like this
 `$tesla->getImages();`
-STEP 1
+## STEP 1  
 Use File trait in your entity class (it is universal for all types of files: images, audio, video), for example:
 ```
 class Car
@@ -39,7 +39,7 @@ Attention! This trait has two abstract methods you need to realize
         }
 ```
 
-STEP 2
+##STEP 2  
 You need to create a controller, in which you should have action, that will send file service to a view to generate upload form. There are three forms: AudioUpload, VideoUpload, ImageUpload. Here it is an example how it all works:
 Controller
 ```
@@ -73,7 +73,7 @@ Tips:
  * id of the entity, which will be the owner of the file. You need to bring it from the view  
    to send appropriate ajax request to a controller, which we will create later!.  
 
-STEP 3
+##STEP 3  
 As I promised, we need to create .js file, which we use with upload form in order to send ajax requests on a controller, which we also will create soon. Here, I am using requirejs, so this .js file will be declared as module in config (look at STEP 2, we required this module in a View part). We are going to upload images, so let's name this file `image.js`. You can make it like you want, but here I will use an example from Jquery File Uploader, here it is (I marked two strings you need to edit):
 ```
 define([
@@ -146,7 +146,7 @@ $(function () {
 
 })});
 ```
-STEP 4
+##STEP 4  
 Now we must to create a Controller, on which ajax requests will be sent. It is very simple, because we are using Jquery File Uploader, so we have pay attention on such things:
  * Post\Get requests. If it is a get request, we must return the list of images, if it is a post request, we must upload it. 
  * In both situations we must return appropriate json to make Jquery File Uploader display them as good as it can. To make that we must use Blueimp Service. 
