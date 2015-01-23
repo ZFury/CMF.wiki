@@ -15,7 +15,7 @@ Attention! This trait has two abstract methods you need to realize
   * setEntityManager method, which must be called on PostLoad that is done in this  
     example  
 `
-/**
+    /**
      * @ORM\HasLifecycleCallbacks
      */
     class Car
@@ -56,6 +56,7 @@ class CarController extends AbstractActionController
         ]);
     }
 `
+
 View
 `
 <?php
@@ -88,8 +89,8 @@ $(function () {
     $('#fileupload').fileupload({
         // Uncomment the following to send cross-domain cookies:
         //xhrFields: {withCredentials: true},
-        **var id = 1 //I repeat, you must get this id in another way, that's just an example**
-        **url: 'module/car/start-image-upload' + id**
+        var id = 1 //I repeat, you must get this id in another way, that's just an example
+        url: 'module/car/start-image-upload' + id
     });
 
     // Enable iframe cross-domain access via redirect option:
@@ -170,7 +171,7 @@ public function startImageUploadAction()
 
             if ($form->isValid()) {
                 $tesla = $this->getServiceLocator()->get('Doctrine\ORM\EntityManager')->getRepository('Car\Entity\Car')->findById(1); \\That's just an example, this id will be sent from ajax
-                **$image = $imageService->createFile($form, $tesla);**
+                $image = $imageService->createFile($form, $tesla);
                 $this->getServiceLocator()->get('Doctrine\ORM\EntityManager')->getConnection()->commit();
                 $dataForJson = $blueimpService->displayUploadedFile($image, '/test/image/delete-image/');
             } else {
