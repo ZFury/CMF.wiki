@@ -16,14 +16,6 @@ You can add to it everything you want, just adding to a `module.config.php` navi
           'module' => 'Test'
         ],
         [
-          'label' => 'Audios',
-          'controller' => 'audio',
-          'action' => 'upload-audio',
-          'route' => 'test/default',
-          'controller_namespace' => 'Test\Controller\Audio',
-          'module' => 'Test'
-        ],
-        [
           'label' => 'Users',
           'controller' => 'management',
           'action' => 'index',
