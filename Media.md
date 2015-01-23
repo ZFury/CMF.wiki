@@ -11,55 +11,55 @@ class Car
     use \Fury\Media\File;
     ...
 ```  
-Attention! This trait has two abstract methods you need to realize  
+Attention! This trait has three abstract methods you need to realize  
   * getEntityName method in your entity class, that return the alias of your entity  
   * getId method (I think there's no need to describe what it does)  
   * setEntityManager method, which must be called on PostLoad that is done in this  
     example  
 ```
-    /**
-     * @ORM\HasLifecycleCallbacks
-     */
-    class Car
-    {
-        use \Fury\Media\File;
-        ...
+/**
+ * @ORM\HasLifecycleCallbacks
+ */
+class Car
+{
+  use \Fury\Media\File;
+  ...
 
-        private $entityManager;
+  private $entityManager;
 
-        /**
-         * @ORM\PostLoad
-         */
-        public function setEntityManager(LifecycleEventArgs $args)
-        {
-            $this->entityManager = $args->getEntityManager();
-        }
+  /**
+   * @ORM\PostLoad
+   */
+  public function setEntityManager(LifecycleEventArgs $args)
+  {
+    $this->entityManager = $args->getEntityManager();
+  }
     
-        public function getEntityName()
-        {
-            return 'Car';
-        }
+  public function getEntityName()
+  {
+    return 'Car';
+  }
 ```
 
 ##STEP 2  
-You need to create a controller, in which you should have action, that will send file service to a view to generate upload form. There are three forms: AudioUpload, VideoUpload, ImageUpload. Here it is an example how it all works:
-Controller
+You need to create a controller, in which you should have action, that will send file service to a view to generate upload form. There are three forms: AudioUpload, VideoUpload, ImageUpload. Here it is an example how it all works:  
+**Controller Part**
 ```
 class CarController extends AbstractActionController
 {
-    public function uploadImageAction()
-    {
-        $imageService = $this->getServiceLocator()->get('Media\Service\File');
-        $id = 1; //or get it from the url, whatever
-        return new ViewModel([
-            'imageService' => $imageService,
-            'type' => File::IMAGE_FILETYPE,  //Obviously, you can choose between image, audio, video
-            'id' => $id
-        ]);
-    }
+  public function uploadImageAction()
+  {
+    $imageService = $this->getServiceLocator()->get('Media\Service\File');
+    $id = 1; //or get it from the url, whatever
+    return new ViewModel([
+      'imageService' => $imageService,
+      'type' => File::IMAGE_FILETYPE,  //Obviously, you can choose between image, audio, video
+      'id' => $id
+    ]);
+  }
 ```
 
-View
+**View Part**
 ```
 <?php
 $imageService->generateFileUploadForm($type); //You also have to pass type of file to generate form for it
@@ -80,22 +80,23 @@ As I promised, we need to create .js file, which we use with upload form in orde
 ```
 define(['jquery', 'tmpl', 'iframe-transport', 'fileupload-ui'], function ($) {
 $(function () {
-    'use strict';
-    $('#fileupload').fileupload({
-        var id = 1; //I repeat, you must get this id in another way, that's just an example
-        url: 'module/car/start-image-upload/' + id
-    });
+  'use strict';
+  $('#fileupload').fileupload({
+    var id = 1; //I repeat, you must get this id in another way, that's just an example
+    url: 'module/car/start-image-upload/' + id
+  });
         
-    $('#fileupload').addClass('fileupload-processing');
-    $.ajax({
-        url: $('#fileupload').fileupload('option', 'url'),
-        dataType: 'json',
-        context: $('#fileupload')[0]
-    }).always(function () {
-        $(this).removeClass('fileupload-processing');
-    }).done(function (result) {
-            $(this).fileupload('option', 'done').call(this, $.Event('done'), {result: result});
-    });
+  $('#fileupload').addClass('fileupload-processing');
+  $.ajax({
+    url: 
+      $('#fileupload').fileupload('option', 'url'),
+      dataType: 'json',
+      context: $('#fileupload')[0]
+  }).always(function () {
+    $(this).removeClass('fileupload-processing');
+  }).done(function (result) {
+    $(this).fileupload('option', 'done').call(this, $.Event('done'), {result: result});
+  });
 })});
 ```
 ##STEP 4  
@@ -105,49 +106,49 @@ Now we must to create a Controller, on which ajax requests will be sent. It is v
 Just look at this example, I think it is quite obviouse:
 ```
 public function startImageUploadAction()
-    {
-        $imageService = $this->getServiceLocator()->get('Media\Service\File');
-        $blueimpService = $this->getServiceLocator()->get('Media\Service\Blueimp');
-        if ($this->getRequest()->isPost()) {
-            $form = new \Media\Form\ImageUpload();
-            $inputFilter = new \Media\Form\Filter\ImageUploadInputFilter();
-            $form->setInputFilter($inputFilter->getInputFilter());
+{
+  $imageService = $this->getServiceLocator()->get('Media\Service\File');
+  $blueimpService = $this->getServiceLocator()->get('Media\Service\Blueimp');
+  if ($this->getRequest()->isPost()) {
+    $form = new \Media\Form\ImageUpload();
+    $inputFilter = new \Media\Form\Filter\ImageUploadInputFilter();
+    $form->setInputFilter($inputFilter->getInputFilter());
 
-            $request = $this->getRequest();
-            $post = array_merge_recursive(
-                $request->getPost()->toArray(),
-                $request->getFiles()->toArray()
-            );
-            $this->getServiceLocator()->get('Doctrine\ORM\EntityManager')->getConnection()->beginTransaction();
-            $form->setData($post);
+    $request = $this->getRequest();
+    $post = array_merge_recursive(
+      $request->getPost()->toArray(),
+      $request->getFiles()->toArray()
+    );
+    $this->getServiceLocator()->get('Doctrine\ORM\EntityManager')->getConnection()->beginTransaction();
+    $form->setData($post);
 
-            if ($form->isValid()) {
-                $tesla = $this->getServiceLocator()->get('Doctrine\ORM\EntityManager')->getRepository('Car\Entity\Car')->findById(1); \\That's just an example, this id will be sent from ajax
-                $image = $imageService->createFile($form, $tesla);
-                $this->getServiceLocator()->get('Doctrine\ORM\EntityManager')->getConnection()->commit();
-                $dataForJson = $blueimpService->displayUploadedFile($image, '/test/image/delete-image/');
-            } else {
-                $messages = $form->getMessages();
-                $messages = array_shift($messages);
-                $this->getServiceLocator()->get('Doctrine\ORM\EntityManager')->getConnection()->rollBack();
-                $this->getServiceLocator()->get('Doctrine\ORM\EntityManager')->close();
-
-                $dataForJson = [ 'files' => [
-                        [
-                            'name' => $form->get('image')->getValue()['name'],
-                            'error' => array_shift($messages)
-                        ]
-                ]];
-            }
-        } else {
-            $dataForJson = $blueimpService->displayUploadedFiles(
-                $user->getImages(),
-                '/test/image/delete-image/'
-            );
-        }
-
-        return new JsonModel($dataForJson);
+    if ($form->isValid()) {
+      $tesla = $this->getServiceLocator()
+        ->get('Doctrine\ORM\EntityManager')
+        ->getRepository('Car\Entity\Car')->findById(1); \\That's just an example, this id will be sent from ajax
+      $image = $imageService->createFile($form, $tesla);
+      $this->getServiceLocator()->get('Doctrine\ORM\EntityManager')->getConnection()->commit();
+      $dataForJson = $blueimpService->displayUploadedFile($image, '/test/image/delete-image/');
+    } else {
+      $messages = $form->getMessages();
+      $messages = array_shift($messages);
+      $this->getServiceLocator()
+        ->get('Doctrine\ORM\EntityManager')->getConnection()->rollBack();
+      $this->getServiceLocator()->get('Doctrine\ORM\EntityManager')->close();
+      $dataForJson = ['files' => [[
+        'name' => $form->get('image')->getValue()['name'],
+        'error' => array_shift($messages)
+      ]]];
     }
+  } else {
+    $dataForJson = $blueimpService->displayUploadedFiles(
+      $tesla->getImages(), //That's how simple we get all images
+      '/test/image/delete-image/' //It's an url mask, that must contain module, controller, action
+    );
+  }
+
+  return new JsonModel($dataForJson);
+}
 ```
 As you can see, creating a file for an object is quite simple, you just need to call one method `$image = $imageService->createFile($form, $tesla);`. As you can see, we pass to it a whole form, from which it will get the file, and the object, that will be the owner of the image
 
