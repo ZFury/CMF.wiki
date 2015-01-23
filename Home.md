@@ -1,8 +1,11 @@
 Welcome to the ZFury wiki!
-Check what each module can do
+##Description 
+ZFury - is a CMF, based on Zend Framework 2. Its objective is to reduce application building time, and simplify developer's workdays
+
+##Components
 * Categories
 * Comment
-* Dashboard
+* [Dashboard](https://github.com/ZFury/ZFury/wiki/Dashboard)
 * [Install](https://github.com/ZFury/ZFury/wiki/Install)
 * Mail
 * [Media](https://github.com/ZFury/ZFury/wiki/Media)
@@ -10,3 +13,8 @@ Check what each module can do
 * Pages
 * User
 * Test
+
+##Techonolodies
+* PHP 5.4
+* Doctrine 2
+* RequireJS
