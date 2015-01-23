@@ -1,4 +1,5 @@
 This module is created to upload files and bind them to a specific object entity. 
+If you want to look at the code of the working examples, just go to module/Test/Controller/ and you will see Audio, Video, Image controllers. To see how it works, go to url (after installing) '/test/image/upload-image' (or audio, video)
 Let's look, how to do that if you have, for example, entity Car, and want to upload images to its objects, and then simply get them like this
 `$tesla->getImages();`
 ## STEP 1  
@@ -198,3 +199,6 @@ public function startImageUploadAction()
     }
 ```
 As you can see, creating a file for an object is quite simple, you just need to call one method `$image = $imageService->createFile($form, $tesla);`. As you can see, we pass to it a whole form, from which it will get the file, and the object, that will be the owner of the image
+
+##Few words about video and audio
+Everything is similar, but by default you can upload only mp3 files for audio, and mp4 for video. That's not a mandatory, because you can solve this problem by extending, or converting. Look at these services to see, how the conversion is done
