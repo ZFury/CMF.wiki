@@ -3,18 +3,18 @@ Let's look, how to do that if you have, for example, entity Car, and want to upl
 `$tesla->getImages();`
 STEP 1
 Use File trait in your entity class (it is universal for all types of files: images, audio, video), for example:
-`
+```
 class Car
 {
     use \Fury\Media\File;
     ...
-`  
+```  
 Attention! This trait has two abstract methods you need to realize  
   * getEntityName method in your entity class, that return the alias of your entity  
   * getId method (I think there's no need to describe what it does)  
   * setEntityManager method, which must be called on PostLoad that is done in this  
     example  
-`
+```
     /**
      * @ORM\HasLifecycleCallbacks
      */
@@ -37,12 +37,12 @@ Attention! This trait has two abstract methods you need to realize
         {
             return 'Car';
         }
-`
+```
 
 STEP 2
 You need to create a controller, in which you should have action, that will send file service to a view to generate upload form. There are three forms: AudioUpload, VideoUpload, ImageUpload. Here it is an example how it all works:
 Controller
-`
+```
 class CarController extends AbstractActionController
 {
     public function uploadImageAction()
@@ -55,15 +55,15 @@ class CarController extends AbstractActionController
             'id' => $id
         ]);
     }
-`
+```
 
 View
-`
+```
 <?php
 $imageService->generateFileUploadForm($type); //You also have to pass type of file to generate form for it
 ?>
 <script>require(['image']);</script> //I will tell you about this js module later, just wait
-`  
+```  
 Tips:
  * fileService - is a \Media\Service\File object  
  * type - is a type of file you need to upload. Use predefined constants, such as:  
@@ -75,7 +75,7 @@ Tips:
 
 STEP 3
 As I promised, we need to create .js file, which we use with upload form in order to send ajax requests on a controller, which we also will create soon. Here, I am using requirejs, so this .js file will be declared as module in config (look at STEP 2, we required this module in a View part). We are going to upload images, so let's name this file `image.js`. You can make it like you want, but here I will use an example from Jquery File Uploader, here it is (I marked two strings you need to edit):
-`
+```
 define([
         'jquery',
         'tmpl',
@@ -145,13 +145,13 @@ $(function () {
     }
 
 })});
-`
+```
 STEP 4
 Now we must to create a Controller, on which ajax requests will be sent. It is very simple, because we are using Jquery File Uploader, so we have pay attention on such things:
  * Post\Get requests. If it is a get request, we must return the list of images, if it is a post request, we must upload it. 
  * In both situations we must return appropriate json to make Jquery File Uploader display them as good as it can. To make that we must use Blueimp Service. 
 Just look at this example, I think it is quite obviouse:
-`
+```
 public function startImageUploadAction()
     {
         $imageService = $this->getServiceLocator()->get('Media\Service\File');
@@ -196,5 +196,5 @@ public function startImageUploadAction()
 
         return new JsonModel($dataForJson);
     }
-`
+```
 As you can see, creating a file for an object is quite simple, you just need to call one method `$image = $imageService->createFile($form, $tesla);`. As you can see, we pass to it a whole form, from which it will get the file, and the object, that will be the owner of the image
