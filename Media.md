@@ -1,7 +1,5 @@
 This module is created to upload files and bind them to a specific object entity. 
-If you want to look at the code of the working examples, just go to **module/Test/Controller/** and you will see Audio, Video, Image controllers. To see how it works, go to url (after installing) '/test/image/upload-image' (or audio, video)
-Let's look, how to do that if you have, for example, entity Car, and want to upload images to its objects, and then simply get them like this
-`$tesla->getImages();`
+If you want to look at the code of the working examples, just go to **module/Test/Controller/** and you will see Audio, Video, Image controllers. To see how it works, go to url (after installing) **/test/image/upload-image** (or audio, video). Let's look, how to do that if you have, for example, entity Car, and want to upload images to its objects, and then simply get them like this `$tesla->getImages();`
 ## STEP 1  
 Use File trait in your entity class (it is universal for all types of files: images, audio, video), for example:
 ```
@@ -77,74 +75,24 @@ Tips:
 ##STEP 3  
 As I promised, we need to create .js file, which we use with upload form in order to send ajax requests on a controller, which we also will create soon. Here, I am using requirejs, so this .js file will be declared as module in config (look at STEP 2, we required this module in a View part). We are going to upload images, so let's name this file `image.js`. You can make it like you want, but here I will use an example from Jquery File Uploader, here it is (I marked two strings you need to edit):
 ```
-define([
-        'jquery',
-        'tmpl',
-        'iframe-transport',
-        'fileupload-ui'
-], function ($) {
+define(['jquery', 'tmpl', 'iframe-transport', 'fileupload-ui'], function ($) {
 $(function () {
     'use strict';
-
-    // Initialize the jQuery File Upload widget:
     $('#fileupload').fileupload({
-        // Uncomment the following to send cross-domain cookies:
-        //xhrFields: {withCredentials: true},
-        var id = 1 //I repeat, you must get this id in another way, that's just an example
-        url: 'module/car/start-image-upload' + id
+        var id = 1; //I repeat, you must get this id in another way, that's just an example
+        url: 'module/car/start-image-upload/' + id
     });
-
-    // Enable iframe cross-domain access via redirect option:
-    $('#fileupload').fileupload(
-        'option',
-        'redirect',
-        window.location.href.replace(
-            /\/[^\/]*$/,
-            '/cors/result.html?%s'
-        )
-    );
-
-    if (window.location.hostname === 'blueimp.github.io') {
-        // Demo settings:
-        $('#fileupload').fileupload('option', {
-            url: '//jquery-file-upload.appspot.com/',
-            // Enable image resizing, except for Android and Opera,
-            // which actually support image resizing, but fail to
-            // send Blob objects via XHR requests:
-            disableImageResize: /Android(?!.*Chrome)|Opera/
-                .test(window.navigator.userAgent),
-            maxFileSize: 5000000,
-            acceptFileTypes: /(\.|\/)(gif|jpe?g|png)$/i
-        });
-        // Upload server status check for browsers with CORS support:
-        if ($.support.cors) {
-            $.ajax({
-                url: '//jquery-file-upload.appspot.com/',
-                type: 'HEAD'
-            }).fail(function () {
-                $('<div class="alert alert-danger"/>')
-                    .text('Upload server currently unavailable - ' +
-                            new Date())
-                    .appendTo('#fileupload');
-            });
-        }
-    } else {
-        // Load existing files:
-        $('#fileupload').addClass('fileupload-processing');
-        $.ajax({
-            // Uncomment the following to send cross-domain cookies:
-            //xhrFields: {withCredentials: true},
-            url: $('#fileupload').fileupload('option', 'url'),
-            dataType: 'json',
-            context: $('#fileupload')[0]
-        }).always(function () {
-            $(this).removeClass('fileupload-processing');
-        }).done(function (result) {
-            $(this).fileupload('option', 'done')
-                .call(this, $.Event('done'), {result: result});
-        });
-    }
-
+        
+    $('#fileupload').addClass('fileupload-processing');
+    $.ajax({
+        url: $('#fileupload').fileupload('option', 'url'),
+        dataType: 'json',
+        context: $('#fileupload')[0]
+    }).always(function () {
+        $(this).removeClass('fileupload-processing');
+    }).done(function (result) {
+            $(this).fileupload('option', 'done').call(this, $.Event('done'), {result: result});
+    });
 })});
 ```
 ##STEP 4  
