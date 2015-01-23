@@ -113,7 +113,7 @@ Just look at this example, I think it is quite obvious:
 ```
 public function startImageUploadAction()
 {
-  $imageService = $this->getServiceLocator()->get('Media\Service\File');
+  $fileService = $this->getServiceLocator()->get('Media\Service\File');
   $blueimpService = $this->getServiceLocator()->get('Media\Service\Blueimp');
   if ($this->getRequest()->isPost()) {
     $form = new \Media\Form\ImageUpload();
@@ -133,7 +133,7 @@ public function startImageUploadAction()
       $tesla = $this->getServiceLocator()
         ->get('Doctrine\ORM\EntityManager')
         ->getRepository('Car\Entity\Car')->findById(1); \\That's just an example, this id will be sent from ajax
-      $image = $imageService->createFile($form, $tesla);
+      $image = $fileService->createFile($form, $tesla);
       $this->getServiceLocator()->get('Doctrine\ORM\EntityManager')->getConnection()->commit();
       $dataForJson = $blueimpService->displayUploadedFile($image, '/test/image/delete-image/');
     } else {
@@ -150,7 +150,7 @@ public function startImageUploadAction()
   } else {
     $dataForJson = $blueimpService->displayUploadedFiles(
       $tesla->getImages(), //That's how simple we get all images
-      '/test/image/delete-image/' //It's an url mask, that must contain module, controller, action
+      '/car/image/delete-image/' //It's an url mask, that must contain module, controller, action
     );
   }
 
@@ -158,7 +158,7 @@ public function startImageUploadAction()
 }
 ```
 ###WOW!!!
-Oh my God, as you can see, uploading a file for an object is the simplest thing you have ever seen, you just need to call one method **$image = $imageService->createFile($form, $tesla);**. As you can see, we pass to it a whole form (it will get the file from it) and the object, that will be the owner of the image.
+Oh my God, as you can see, uploading a file for an object is the simplest thing you have ever seen, you just need to call one method **$image = $fileService->createFile($form, $tesla);**. As you can see, we pass to it a whole form (it will get the file from it) and the object, that will be the owner of the image.
 
 ##Few words about video and audio
 Everything is similar, but by default you can upload only mp3 files for audio, and mp4 for video. That's not a mandatory, because you can solve this problem by extending, or converting. Look at these services to see, how the conversion is done
