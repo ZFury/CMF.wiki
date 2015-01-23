@@ -1,5 +1,6 @@
 This module is created to upload files and bind them to a specific object entity. 
-If you want to look at the code of the working examples, just go to **module/Test/Controller/** and you will see Audio, Video, Image controllers. To see how it works, go to url (after installing) **/test/image/upload-image** (or audio, video). Let's look, how to do that if you have, for example, entity Car, and want to upload images to its objects, and then simply get them like this `$tesla->getImages();`
+If you want to look at the code of the working examples, just go to **module/Test/Controller/** and you will see Audio, Video, Image controllers. To see how it works, go to url (after installing) **/test/image/upload-image** (or audio, video). Let's look, how to do that if you have, for example, entity Car, and want to upload images to its objects, and then simply get them like this  
+`$tesla->getImages();`
 ## STEP 1  
 Use File trait in your entity class (it is universal for all types of files: images, audio, video), for example:
 ```
