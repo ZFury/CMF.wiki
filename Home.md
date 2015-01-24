@@ -4,7 +4,7 @@ ZFury - is a CMF, based on Zend Framework 2. Its objective is to reduce applicat
 
 ##Installation
 1. Clone project and launch install.sh
-2. Create symlink to the public directory `sh ln -s /path/to/public /path/to/www`
+2. Create symlink to the public directory `ln -s /path/to/public /path/to/www`
 3. Open application in browser and follow installation steps!
 
 ##Components
