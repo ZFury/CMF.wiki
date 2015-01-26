@@ -7,12 +7,12 @@ Let's look, how to do that if you have, for example, entity Car, and want to upl
 
 ## STEP 1  
 Use File trait in your entity class (it is universal for all types of files: images, audio, video), for example:
-```
+```PHP
 class Car
 {
     use \Fury\Media\File;
     ...
-```  
+```
 Attention! This trait has three abstract methods you need to implement:
   * getEntityName method in your entity class, that return the alias of your entity  
   * getId method (I think there's no need to describe what it does)  
