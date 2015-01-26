@@ -132,7 +132,7 @@ public function startImageUploadAction()
     if ($form->isValid()) {
       $tesla = $this->getServiceLocator()
         ->get('Doctrine\ORM\EntityManager')
-        ->getRepository('Car\Entity\Car')->findById(1); \\That's just an example, this id will be sent from ajax
+        ->getRepository('Car\Entity\Car')->findById(1); //That's just an example, this id will be sent from ajax
       $image = $fileService->createFile($form, $tesla);
       $this->getServiceLocator()->get('Doctrine\ORM\EntityManager')->getConnection()->commit();
       $dataForJson = $blueimpService->displayUploadedFile($image, '/test/image/delete-image/');
