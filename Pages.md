@@ -18,5 +18,5 @@ Using for work with static pages: displaying, editing using dashboard crud.
 
 Each existing static page can by reached by routing: <br/>
 ```PHP
-[alias].html
+http://site.url/[alias].html
 ```
