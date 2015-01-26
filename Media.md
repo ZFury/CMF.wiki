@@ -82,7 +82,7 @@ Tips:
 
 ##STEP 3  
 As I promised, we need to create .js file, which is used with upload form in order to send ajax requests to the controller (Yes, I will show you how to create it too, don't worry). Here I am using requirejs, so this .js file will be declared as module in config (look at STEP 2, we required this module in a View Part). We are going to upload images, so let's name this file `image.js`. You can make it like you want, but I will use an example from Jquery File Uploader (in fact, you just need to change url here):
-```
+```javascript
 define(['jquery', 'tmpl', 'iframe-transport', 'fileupload-ui'], function ($) {
 $(function () {
   'use strict';
