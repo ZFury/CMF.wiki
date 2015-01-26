@@ -17,7 +17,7 @@ Attention! This trait has three abstract methods you need to implement:
   * getEntityName method in your entity class, that return the alias of your entity  
   * getId method (I think there's no need to describe what it does)  
   * setEntityManager method, which must be called on PostLoad that is done in this example  
-```
+```PHP
 /**
  * @ORM\HasLifecycleCallbacks
  */
@@ -47,7 +47,7 @@ Now you can call from the Car object such methods: getImages(), getAudios(), get
 ##STEP 2  
 You need to create a controller with an action that will send file service to a view in order to generate an upload form. There are three forms: AudioUpload, VideoUpload, ImageUpload. Here it is an example how it all works:  
 **Controller Part**
-```
+```PHP
 class CarController extends AbstractActionController
 {
   public function uploadImageAction()
@@ -63,7 +63,7 @@ class CarController extends AbstractActionController
 ```
 
 **View Part**
-```
+```PHP
 <?php
 $fileService->generateFileUploadForm($type); //You also have to pass type of file to generate form for it
 ?>
@@ -110,7 +110,7 @@ At this step we are going to create an another controller (ajax requests are sen
  * POST\GET requests. If it is a get request, we must return the list of images, if it is a post request, we must upload it. 
  * In both situations we must return appropriate json to make Jquery File Uploader display them as good as it can. To make that we must use Blueimp Service. 
 Just look at this example, I think it is quite obvious:
-```
+```PHP
 public function startImageUploadAction()
 {
   $fileService = $this->getServiceLocator()->get('Media\Service\File');
