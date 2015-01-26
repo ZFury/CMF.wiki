@@ -17,11 +17,11 @@ Using for work with global options. Available management using dashboard crud.
 $optionService = $this->getServiceLocator()->get('Options\Service\Options');
 
 // save option 'key' with value 'value' in the 'default' namespace
-$optionService->setOption('key', 'value');
+$optionService->setOption('key', 'value', 'default');
 
 // get option 'key' from 'default' namespace
-$optionService->getOption('key');
+$optionService->getOption('key', 'default');
 
 // get options array from default namespace
-$optionService->getNamespace(\Options\Entity\Options::NAMESPACE_DEFAULT);
+$optionService->getNamespace('default');
 ```
