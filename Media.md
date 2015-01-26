@@ -13,7 +13,7 @@ class Car
     use \Fury\Media\File;
     ...
 ```  
-Attention! This trait has three abstract methods you need to implement  
+Attention! This trait has three abstract methods you need to implement:
   * getEntityName method in your entity class, that return the alias of your entity  
   * getId method (I think there's no need to describe what it does)  
   * setEntityManager method, which must be called on PostLoad that is done in this example  
