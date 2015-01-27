@@ -56,7 +56,7 @@ Examples:
 ```
 
 ##Authorize by twitter/facebook
-Implemented authorization by twitter/facebook.
+Implemented authorization by twitter/facebook. Just add to config:
 ```PHP
 'facebook' => array(
    'appId' => '%appId%',
