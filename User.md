@@ -31,16 +31,19 @@ Examples:
 'bjyauthorize' => array(
    'guards' => array(
       'BjyAuthorize\Guard\Controller' => array(
+
          // access for all roles to Application\Controller\Index
          array(
             'controller' => 'Application\Controller\Index',
             'roles' => array(),
          ),
+
          // access only for admin for controller User\Controller\Management
          array(
             'controller' => 'User\Controller\Management',
             'roles' => array('admin'),
          ),
+
          // access only for geust to login,recover-password actions for controller User\Controller\Auth
          array(
             'controller' => 'User\Controller\Auth',
