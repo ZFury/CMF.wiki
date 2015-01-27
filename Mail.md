@@ -1,6 +1,6 @@
 ## Description
  
-Used for work with mail tamplates. Available management using dashboard crud.
+Used for work with mail templates. Available management using dashboard crud.
 
 ## Entity
 
@@ -44,7 +44,7 @@ $mailService->send($message);
 
 ## Global options
 
-Module are using global options section 'mail':
+Module is using global options section 'mail':
 ```PHP
 'mail' => array(
             'transport' => array(
