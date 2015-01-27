@@ -1,6 +1,6 @@
 ## Description
  
-Using for work with global options. Available management using dashboard crud.
+Used for work with global options. Available management using dashboard crud.
 
 ## Entity
 
