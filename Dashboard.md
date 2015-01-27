@@ -1,6 +1,6 @@
 This module is **simply** used for admin part of the application. 
 You can add to it everything you want, just adding to a `module.config.php` navigation. For example:
-```
+```PHP
 'navigation' => [
   'default' => [
     [
