@@ -54,3 +54,25 @@ Examples:
    ),
 ),
 ```
+
+##Authorize by twitter/facebook
+Implemented authorization by twitter/facebook.
+```PHP
+'facebook' => array(
+   'appId' => '%appId%',
+   'appSecret' => '%appSecret%',
+),
+'twitter' => array(
+   'siteUrl' => 'https://api.twitter.com/oauth',
+   'authorizeUrl' => 'https://api.twitter.com/oauth/authenticate',
+   'consumerKey' => '%consumerKey%',
+   'consumerSecret' => '%consumerSecret%',
+   'httpClientOptions' => array(
+      'adapter' => 'Zend\Http\Client\Adapter\Curl',
+      'curloptions' => array(
+         CURLOPT_SSL_VERIFYHOST => false,
+         CURLOPT_SSL_VERIFYPEER => false
+      )
+   )
+)
+```
