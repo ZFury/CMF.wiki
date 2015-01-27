@@ -23,7 +23,7 @@ Mail settings required for registration and password recovery.
 ```
 
 ##ACL (BjyAuthorize)
-There is three existing role - guest, user, admin. It's configured in **bjyauthorize.global.php**
+There are three existing role - guest, user, admin. It's configured in **bjyauthorize.global.php**
 
 For manage permissions for each controller/action manage **module.config.php** of each module **'bjyauthorize'** section
 Examples:
