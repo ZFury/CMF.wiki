@@ -76,3 +76,6 @@ Just add to config:
    )
 )
 ```
+
+##Password recovery workflow
+User can recovery password by entering email. If email exist user get message with recovery-password hash-link, where he will be asked to enter new password and confirm password. After than user can by authorized with new password.
