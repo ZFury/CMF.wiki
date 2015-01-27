@@ -1,6 +1,6 @@
 ## Description
 
-Using for work with static pages: displaying, editing using dashboard crud.
+Used for work with static pages: displaying, editing using dashboard crud.
 
 ## Entity
 
