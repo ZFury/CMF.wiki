@@ -41,3 +41,35 @@ $message = $mailService->prepareMessage($template, $user);
 // send message using \Zend\Mail\Transport\Sendmail()
 $mailService->send($message);
 ```
+
+## Global options
+
+Module are using global options section 'mail':
+```PHP
+'mail' => array(
+            'transport' => array(
+                'options' => array(
+                    'host'              => '%host%',
+                    'port'              => '%port%',
+                ),
+            ),
+            'message' => array(
+                'headers' => array(
+                    'PROJECT' => '%project%',
+                    'EMAILS'  => '%mail%'
+                ),
+                'from' => array ('admin@zfury.com')
+            )
+        )
+```
+
+## Additional options
+
+User's sign-up and forgot-password mail are sending from User module by default.<br/>
+You can set module Mail as default mail sender for all mail including these by adding option to the config:
+
+```PHP
+'mailOptions' => array(
+   'useModuleMail' => true
+)
+```
