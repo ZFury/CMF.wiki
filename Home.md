@@ -17,7 +17,6 @@ ZFury - is a CMF, based on Zend Framework 2. Its objective is to reduce applicat
 * [Options](https://github.com/ZFury/ZFury/wiki/Options)
 * [Pages](https://github.com/ZFury/ZFury/wiki/Pages)
 * [User](https://github.com/ZFury/ZFury/wiki/User)
-* Test
 
 ##Technologies
 * PHP 5.4
