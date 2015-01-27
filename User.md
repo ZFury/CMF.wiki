@@ -55,7 +55,7 @@ Examples:
 ),
 ```
 
-##Authorize by twitter/facebook
+##Authorization by twitter/facebook
 Just add to config:
 ```PHP
 'facebook' => array(
