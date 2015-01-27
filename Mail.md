@@ -47,20 +47,20 @@ $mailService->send($message);
 Module is using global options section 'mail':
 ```PHP
 'mail' => array(
-            'transport' => array(
-                'options' => array(
-                    'host'              => '%host%',
-                    'port'              => '%port%',
-                ),
-            ),
-            'message' => array(
-                'headers' => array(
-                    'PROJECT' => '%project%',
-                    'EMAILS'  => '%mail%'
-                ),
-                'from' => array ('admin@zfury.com')
-            )
-        )
+   'transport' => array(
+      'options' => array(
+         'host'              => '%host%',
+         'port'              => '%port%',
+      ),
+   ),
+   'message' => array(
+      'headers' => array(
+         'PROJECT' => '%project%',
+         'EMAILS'  => '%mail%'
+      ),
+      'from' => array ('admin@zfury.com')
+   )
+)
 ```
 
 ## Additional options
