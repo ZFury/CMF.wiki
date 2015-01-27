@@ -1,6 +1,6 @@
 ##Description
 
-Implemented default user's functionality such as registration, authorization, password recovery, acl ([BjyAuthorize](https://github.com/bjyoungblood/BjyAuthorize)). It's also allows to manage users by grid. **Module User are reguired module.**
+Implemented default user's functionality such as registration, authorization, password recovery, acl ([BjyAuthorize](https://github.com/bjyoungblood/BjyAuthorize)). It's also allows to manage users by grid. **Module User is a required module.**
 
 ##Global settings
 Mail settings required for registration and password recovery.
