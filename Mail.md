@@ -65,8 +65,8 @@ Module is using global options section 'mail':
 
 ## Additional options
 
-User's sign-up and forgot-password mail are sending from User module by default.<br/>
-You can set module Mail as default mail sender for all mail including these by adding option to the config:
+User's sign-up and forgot-password mail are sending from User module by default.
+You can set module Mail as default mail sender for all mails including these by adding option to the config:
 
 ```PHP
 'mailOptions' => array(
