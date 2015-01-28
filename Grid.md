@@ -89,5 +89,6 @@ protected $limit = [10, 25, 50];
 ```
 This options customized:
 ```PHP
-<?= $this->limit($this->grid, ['class' => 'pagination pagination-small pull-right', 'limit' => [5,15,25]]) ?>
+<?= $this->limit($this->grid, 
+['class' => 'pagination pagination-small pull-right', 'limit' => [5,15,25]]) ?>
 ```
