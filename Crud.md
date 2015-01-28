@@ -86,3 +86,31 @@ Implemented ability to attach javascript to the view:
 ```PHP
 return new ViewModel(['scripts' => 'script-alias-from-config-requirejs' ]);
 ```
+
+### Using AJAX
+Implemented ability to get create/edit views using ajax. Just add **class="dialog"** to the action's link:
+```PHP
+<a class="btn btn-primary pull-left dialog"
+       data-ajax-method="get"
+       href="<?= $this->url('pages/default', ['controller' => 'management', 'action' => 'create']) ?>">Create</a>
+
+<a class="btn btn-primary btn-xs dialog" data-ajax-method="get" href="<?=
+    $this->url('pages/default',
+       [
+          'controller' => 'management',
+          'action' => 'edit',
+          'id' => $row['id']
+       ])
+?>"><span class="glyphicon glyphicon-pencil" aria-hidden="true"></span></a>
+```
+Implemented ability to delete usign ajax, this feature enebles by usign **class="ajax"**, also you can use class="confirm" to get confirm dialog:
+```PHP
+<a class="btn btn-danger btn-xs confirm ajax" data-ajax-method="delete" href="<?=
+    $this->url('options/default',
+       [
+          'controller' => 'management',
+          'action' => 'delete',          
+          'id' => $row['id']
+       ])
+?>"><span class="glyphicon glyphicon-trash" aria-hidden="true"></span></a>
+```
