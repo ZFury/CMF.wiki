@@ -56,6 +56,7 @@ Examples:
 ```
 
 ##Entities
+User can be signed up using login/password or by social network profile (facebook/twitter). Also, a few providers can by assigned to each user.  For this purposes used two entities:
 ###Users
 * id - entity primary key
 * email - unique user email
