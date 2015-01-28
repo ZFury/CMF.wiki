@@ -55,6 +55,34 @@ Examples:
 ),
 ```
 
+##Entities
+###Users
+* id - entity primary key
+* email - unique user email
+* displayName - user name
+* role - user role 
+* confirm - user hash for confirm registration or change password
+* status - user status ['active', 'inactive', 'unconfirmed']
+* created - created timestamp
+* updated - last updated timestamp
+
+userId      - link to users table
+provider    - provider name, "equals" for login/pass
+foreignKey  - foreign key, user login for login/pass; twitter id; etc
+token       - token to access, hash for login/pass
+tokenSecret - secret token, salt of hash for login/pass (by default)
+tokenType   - can be "request" or "access"
+
+###Auth
+* userId      - link to users table
+* provider    - provider name, "equals" for login/pass
+* foreignKey  - foreign key, user login for login/pass; twitter id; etc
+* token       - token to access, hash for login/pass
+* tokenSecret - secret token, salt of hash for login/pass (by default)
+* tokenType   - can be "request" or "access"
+* created - created timestamp
+* updated - last updated timestamp
+
 ##Authorization by twitter/facebook
 Just add to config:
 ```PHP
