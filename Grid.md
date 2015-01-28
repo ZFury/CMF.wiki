@@ -57,7 +57,7 @@ public function indexAction()
 ```
 
 ### Step3
-View - you can find default grid view in User model **/module/User/view/user/management/index.phtml** .
+View - you can find default grid view in User module: **/module/User/view/user/management/index.phtml** .
 It's enough. You get valid grid view by your entity.
 
 ## Grid view helpers
