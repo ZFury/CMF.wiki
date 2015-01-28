@@ -104,7 +104,7 @@ Implemented ability to get create/edit views using ajax. Just add **class="dialo
        ])
 ?>">Edit</a>
 ```
-Implemented ability to delete using ajax, this feature enabled by using **class="ajax"** and set method to **data-ajax-method="delete"**, also you can use **class="confirm"** to get confirm dialog:
+Implemented ability to delete using ajax, this feature enabled by using **class="ajax"** and set method **data-ajax-method="delete"**, also you can use **class="confirm"** to get confirm dialog:
 ```PHP
 <a class="btn btn-danger btn-xs confirm ajax" data-ajax-method="delete" 
   href="<?=
