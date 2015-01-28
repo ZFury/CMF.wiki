@@ -88,7 +88,7 @@ return new ViewModel(['scripts' => 'script-alias-from-config-requirejs' ]);
 ```
 
 ### Using AJAX
-Implemented ability to get create/edit views using ajax. Just add **class="dialog"** to the action's link:
+Implemented ability to get create/edit views using ajax. Just add **class="dialog"** to the action's link and set method **data-ajax-method="get"**:
 ```PHP
 <a class="btn btn-primary pull-left dialog"
        data-ajax-method="get"
@@ -104,7 +104,7 @@ Implemented ability to get create/edit views using ajax. Just add **class="dialo
        ])
 ?>">Edit</a>
 ```
-Implemented ability to delete using ajax, this feature enabled by using **class="ajax"**, also you can use **class="confirm"** to get confirm dialog:
+Implemented ability to delete using ajax, this feature enabled by using **class="ajax"** and set method to **data-ajax-method="delete"**, also you can use **class="confirm"** to get confirm dialog:
 ```PHP
 <a class="btn btn-danger btn-xs confirm ajax" data-ajax-method="delete" 
   href="<?=
