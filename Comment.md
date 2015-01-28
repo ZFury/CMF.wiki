@@ -16,9 +16,21 @@ Go to a dashboard Comment/Create entity and create an entity based on your custo
 * Step 2
 Create an object of your Entity (e.g. add a new row to a table in your db).
 * Step 3
-Create a controller for displaying this entity, and pass to a viewmodel $commentService = $this->getServiceLocator()->get('Comment\Service\Comment'); 
+Create a controller for displaying this entity, and pass to a viewmodel $commentService = $this->getServiceLocator()->get('Comment\Service\Comment'); Also, pass to a view an array of comments using this service  
+```
+$comments = $this->getServiceLocator()
+            ->get('Comment\Service\Comment')
+            ->listComments($yourEntity->toArray());
+```
+Also, we need to check in the Controller (or in a view, if you want) if comments are visible for your entity. You must to get entityType->isVisible()
 * Step 4
 In a view somehow display this entity (if you want, of course) and generate a form for entering comments, using method from commentService:  
 `$commentService->generateAddCommentForm($commentService->createForm(), $entityId, $entity);`
-
-# TO BE CONTINUED
+* Step 5
+Display comments using view helper
+```<?php 
+   if ($comments && $isVisible !== 0) {
+       echo $this->comment('comment/index/partial/comment.phtml', $comments);
+   }; ?>
+```
+Here we are checking if we passed comments to a view and if they are visible. Ok, I think that's all!
