@@ -7,7 +7,7 @@ ZFury - is a CMF, based on Zend Framework 2. Its objective is to reduce applicat
 2. Create symlink to the public directory `ln -s /path/to/public /path/to/www`
 3. Open application in browser and follow installation steps!
 
-##Components
+##Modules
 * Categories
 * [Comment](https://github.com/ZFury/ZFury/wiki/Comment)
 * [Dashboard](https://github.com/ZFury/ZFury/wiki/Dashboard)
@@ -17,6 +17,8 @@ ZFury - is a CMF, based on Zend Framework 2. Its objective is to reduce applicat
 * [Options](https://github.com/ZFury/ZFury/wiki/Options)
 * [Pages](https://github.com/ZFury/ZFury/wiki/Pages)
 * [User](https://github.com/ZFury/ZFury/wiki/User)
+
+##Components
 * [Grid](https://github.com/ZFury/ZFury/wiki/Grid)
 * [Crud](https://github.com/ZFury/ZFury/wiki/Grud)
 
