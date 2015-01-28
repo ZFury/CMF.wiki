@@ -2,7 +2,8 @@
 Implemented default CRUD functionality such as view/create/edit/delete entity.
 
 ## Usage
-Your class must extends **AbstractCrudController** . The following methods must be implemented:
+### Controller
+Your controller must extends **AbstractCrudController** . The following methods must be implemented:
 * **getEntity()** - return entity
 * **indexAction()** - return ViewModel with grid for entity
 * **getCreateForm()** - set form for create action
@@ -68,4 +69,21 @@ class ManagementController extends AbstractCrudController
         return $viewModel;
     }
 }
+```
+### View
+Implemented default create/edit views: **/module/Application/view/layout/crud**.
+
+
+## Customizing
+### Controller
+Each action can be redefined:
+* loadEntity() - if custom query for entity required
+* createAction() - custom create action
+* editAction() - custom edit action
+* deleteAction() - custom delete action
+
+### View
+Implemented ability to attach javascript to the view.
+```PHP
+return new ViewModel(['scripts' => 'script-alias-from-config-requirjs' ]);
 ```
