@@ -83,7 +83,7 @@ Each action can be redefined:
 * deleteAction() - custom delete action
 
 ### View
-Implemented ability to attach javascript to the view.
+Implemented ability to attach javascript to the view:
 ```PHP
 return new ViewModel(['scripts' => 'script-alias-from-config-requirjs' ]);
 ```
