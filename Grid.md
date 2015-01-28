@@ -87,7 +87,7 @@ By defaults limits setted as:
 ```PHP
 protected $limit = [10, 25, 50];
 ```
-This options customized:
+This options customized by 'limit' parameter:
 ```PHP
 <?= $this->limit($this->grid, 
 ['class' => 'pagination pagination-small pull-right', 'limit' => [5,15,25]]) ?>
