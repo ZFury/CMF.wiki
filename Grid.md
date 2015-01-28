@@ -58,7 +58,7 @@ public function indexAction()
 
 ### Step3
 View - you can find default grid view in User model **/module/User/view/user/management/index.phtml** .
-It's enaph. You get valid grid view by your entity.
+It's enough. You get valid grid view by your entity.
 
 ## Grid view helpers
 Grid view allow use helpers:
