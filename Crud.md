@@ -5,7 +5,6 @@ Implemented default CRUD functionality such as view/create/edit/delete entity.
 ### Controller
 Your controller must extends **AbstractCrudController** . The following methods must be implemented:
 * **getEntity()** - return entity
-* **indexAction()** - return ViewModel with grid for entity
 * **getCreateForm()** - set form for create action
 * **getEditForm()** - set form for edit action
 
@@ -85,5 +84,5 @@ Each action can be redefined:
 ### View
 Implemented ability to attach javascript to the view:
 ```PHP
-return new ViewModel(['scripts' => 'script-alias-from-config-requirjs' ]);
+return new ViewModel(['scripts' => 'script-alias-from-config-requirejs' ]);
 ```
