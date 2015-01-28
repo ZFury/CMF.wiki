@@ -8,7 +8,7 @@ Your class must extends **AbstractCrudController** . The following methods must 
 * **getCreateForm()** - set form for create action
 * **getEditForm()** - set form for edit action
 
-Examaple of CRUD implementation in module Pages:
+Example of CRUD implementation in module Pages:
 ```PHP
 use Pages\Grid\Grid;
 use Fury\Mvc\Controller\AbstractCrudController;
@@ -23,8 +23,6 @@ use Pages\Entity\Pages;
 class ManagementController extends AbstractCrudController
 {
     /**
-     * get entity for CRUD
-     *
      * @return mixed|\Pages\Entity\Pages
      */
     protected function getEntity()
@@ -39,8 +37,6 @@ class ManagementController extends AbstractCrudController
     }
 
     /**
-     * set form for create action
-     *
      * @return mixed|Create
      */
     protected function getCreateForm()
@@ -49,8 +45,6 @@ class ManagementController extends AbstractCrudController
     }
 
     /**
-     * set form for edit action
-     *
      * @return mixed|Create
      */
     protected function getEditForm()
@@ -62,8 +56,6 @@ class ManagementController extends AbstractCrudController
     }
 
     /**
-     * implement Grid
-     *
      * @return array|ViewModel
      */
     public function indexAction()
