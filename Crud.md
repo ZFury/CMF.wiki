@@ -103,7 +103,7 @@ Implemented ability to get create/edit views using ajax. Just add **class="dialo
        ])
 ?>"><span class="glyphicon glyphicon-pencil" aria-hidden="true"></span></a>
 ```
-Implemented ability to delete usign ajax, this feature enebles by usign **class="ajax"**, also you can use class="confirm" to get confirm dialog:
+Implemented ability to delete using ajax, this feature enabled by using **class="ajax"**, also you can use **class="confirm"** to get confirm dialog:
 ```PHP
 <a class="btn btn-danger btn-xs confirm ajax" data-ajax-method="delete" href="<?=
     $this->url('options/default',
