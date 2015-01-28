@@ -101,7 +101,7 @@ Implemented ability to get create/edit views using ajax. Just add **class="dialo
           'action' => 'edit',
           'id' => $row['id']
        ])
-?>"><span class="glyphicon glyphicon-pencil" aria-hidden="true"></span></a>
+?>">Edit</a>
 ```
 Implemented ability to delete using ajax, this feature enabled by using **class="ajax"**, also you can use **class="confirm"** to get confirm dialog:
 ```PHP
@@ -112,5 +112,5 @@ Implemented ability to delete using ajax, this feature enabled by using **class=
           'action' => 'delete',          
           'id' => $row['id']
        ])
-?>"><span class="glyphicon glyphicon-trash" aria-hidden="true"></span></a>
+?>">Delete</a>
 ```
