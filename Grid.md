@@ -73,7 +73,7 @@ Just add to your view:
 ```
 You can change list of filtered columns by method **Grid->setAllowedFilters()**
 ### Paginator
-Default pagination row limit 10 enties. To customize this option you can use **Limit helper**.
+Default pagination row limit 10 entities. To customize this option you can use **Limit helper**.
 For use pagination add to your view:
 ```PHP
 <?= $this->pagination($this->grid, ['class' => ['pagination', 'pull-left']]) ?>
@@ -83,11 +83,11 @@ Just add to your view:
 ```PHP
 <?= $this->limit($this->grid, ['class' => 'pagination pagination-small pull-right']) ?>
 ```
-By defaults limits seted as
+By defaults limits setted as:
 ```PHP
 protected $limit = [10, 25, 50];
 ```
-This options custimized
+This options customized:
 ```PHP
 <?= $this->limit($this->grid, ['class' => 'pagination pagination-small pull-right', 'limit' => [5,15,25]]) ?>
 ```
