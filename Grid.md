@@ -3,7 +3,7 @@ Used for build grid view for entity.  It's also allows paginate and use filters.
 
 ## Usage
 ### Step1
-Create grid class for your entity. It's recomend to place in **/src/ModuleName/Grid/Grid.php**
+Create grid class for your entity. It's recomend to place in **Grid/Grid.php**
 ```PHP
 <?php
 
@@ -57,7 +57,7 @@ public function indexAction()
 ```
 
 ### Step3
-View - you can find default grid view in User module: **/module/User/view/user/management/index.phtml** .
+View - you can find default grid view in User module: **user/management/index.phtml** .
 It's enough. You get valid grid view by your entity.
 
 ## Grid view helpers
