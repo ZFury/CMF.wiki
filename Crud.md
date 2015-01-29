@@ -84,7 +84,7 @@ Each action can be redefined:
 ### View
 Implemented ability to attach javascript to the view:
 ```PHP
-return new ViewModel(['scripts' => 'script-alias-from-config-requirejs' ]);
+return new ViewModel(['scripts' => ['script-alias-from-config-requirejs'] ]);
 ```
 
 ### Using AJAX
