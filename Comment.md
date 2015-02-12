@@ -16,8 +16,12 @@ Go to a dashboard Comment/Create entity and create an entity based on your custo
 * Step 2
 Create an object of your Entity (e.g. add a new row to a table in your db).
 * Step 3
-Create a controller for displaying this entity, and pass to a viewmodel $commentService = $this->getServiceLocator()->get('Comment\Service\Comment'); Also, pass to a view an array of comments using this service  
+Create a controller for displaying this entity, and pass to a viewmodel 
+```php
+$commentService = $this->getServiceLocator()->get('Comment\Service\Comment'); 
 ```
+Also, pass to a view an array of comments using this service  
+```php
 $comments = $this->getServiceLocator()
             ->get('Comment\Service\Comment')
             ->listComments($yourEntity->toArray());
