@@ -28,8 +28,10 @@ $comments = $this->getServiceLocator()
 ```
 Also, we need to check in the Controller (or in a view, if you want) if comments are visible for your entity. You must to get entityType->isVisible()
 * Step 4
-In a view somehow display this entity (if you want, of course) and generate a form for entering comments, using method from commentService:  
-`$commentService->generateAddCommentForm($commentService->createForm(), $entityId, $entity);`
+In a view somehow display this entity (if you want, of course) and generate a form for entering comments, using method from **_commentService_**:  
+```php
+$commentService->generateAddCommentForm($commentService->createForm(), $entityId, $entity);
+```
 * Step 5
 Display comments using view helper
 ```<?php 
