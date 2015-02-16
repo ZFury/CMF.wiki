@@ -17,18 +17,22 @@ checked to enable visibility and possibility to comment. From this moment all yo
 ```php
 $commentService = $this->getServiceLocator()->get('Comment\Service\Comment'); 
 ```
+
 3.1 Also, pass to a view an array of comments using this service  
 ```php
 $comments = $commentService->treeByEntity($entity); //$entity is an object of your entity
 ```
+
 3.2 Then we need to check if comments are visible for your `$entityType`. You must get 
 ```php
 $entityType->isVisible()
 ```
+
 4. In a view somehow display this entity (if you want, of course) and generate a form for entering comments using method from `$commentService`:  
 ```php
 $commentService->getAddCommentForm($commentService->createForm(), $entityId, $entityAlias);
 ```
+
 5. Display comments using view helper
 ```php 
    if ($comments && is_array($comments) && count($comments)) {
