@@ -16,7 +16,7 @@ Used for work with categories. Available creating subcategories with depth you n
 ## Additional info
 
 - `alias` field must be unique for categories on the same level;
-- categories entity uses trait of `\Fury\Media\File`, so you can add multiple images to any category; 
+- categories entity uses trait of `Fury\Media\File`, so you can add multiple images to any category; 
 - `parentId` field is a self-referenced FK, so you can create categories with custom nesting levels;
 - `treeBuild` view helper is used for build categories tree for the root category;
 - `path` field is built automatically based on all parents from root category to the lowermost level one using `updateChildrenPath()` method in categories service;
