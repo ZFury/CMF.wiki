@@ -11,25 +11,25 @@ Yes, but this is disabled by default (for a lot of reasons). To enable this feat
 checked to enable visibility and possibility to comment. From this moment all your comments will have a button **Answer**, try it!  
 
 ### How to comment custom made Entity?
-1. Go to a `dashboard` `Comment -> Create entity` and create an entity based on your custom made one. So you need to give it an _alias_ and choose it from the _list of entities_. Then mark needed options as checked.  
-2. Create an object of your Entity (e.g. add a new row to a table in your db).  
-3. Create a controller for displaying this entity, and pass it to a viewmodel with `Comment\Service\Comment`
+    1. Go to a `dashboard` `Comment -> Create entity` and create an entity based on your custom made one. So you need to give it an _alias_ and choose it from the _list of entities_. Then mark needed options as checked.  
+    2. Create an object of your Entity (e.g. add a new row to a table in your db).  
+    3. Create a controller for displaying this entity, and pass it to a viewmodel with `Comment\Service\Comment`
 ```php
 $commentService = $this->getServiceLocator()->get('Comment\Service\Comment'); 
 ```
-4. Also, pass to a view an array of comments using this service  
+        3.1 Also, pass to a view an array of comments using this service  
 ```php
 $comments = $commentService->treeByEntity($entity); //$entity is an object of your entity
 ```
-5. Then we need to check if comments are visible for your `$entityType`. You must get 
+        3.2 Then we need to check if comments are visible for your `$entityType`. You must get 
 ```php
 $entityType->isVisible()
 ```
-6. In a view somehow display this entity (if you want, of course) and generate a form for entering comments using method from `$commentService`:  
+    4. In a view somehow display this entity (if you want, of course) and generate a form for entering comments using method from `$commentService`:  
 ```php
 $commentService->getAddCommentForm($commentService->createForm(), $entityId, $entityAlias);
 ```
-7. Display comments using view helper
+    5. Display comments using view helper
 ```php 
    if ($comments && is_array($comments) && count($comments)) {
        echo $this->comment($comments);
