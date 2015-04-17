@@ -1,6 +1,6 @@
 Welcome to the ZFury wiki!
 ##Description 
-ZFury - is a CMF, based on Zend Framework 2. Its objective is to reduce application building time, and simplify developer's workdays
+ZFury is a CMF, based on Zend Framework 2. Its objective is to reduce application building time, and simplify developer's workdays
 
 ##Installation
 1. Clone project and launch install.sh
